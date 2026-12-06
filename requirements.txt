@@ -1,0 +1,10 @@
+# Versions the committed results were produced with (Python 3.14).
+numpy==2.4.4
+pandas==3.0.2
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.10.8
+requests==2.34.2
+# Only needed to run the notebook from the command line (or use Jupyter / VS Code instead).
+nbconvert==7.17.2
+ipykernel==7.4.0

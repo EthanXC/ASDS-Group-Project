@@ -5,6 +5,7 @@ Each customer was randomly assigned to a Men's email, a Women's email, or no ema
 and we observe whether they visited the website in the following two weeks.
 """
 
+import hashlib
 from pathlib import Path
 import urllib.request
 
@@ -18,6 +19,8 @@ HILLSTROM_CSV_URL = (
     "main/data/raw/hillstrom.csv"
 )
 
+# SHA-256 of the file our results were computed from; a mismatch means the mirror changed.
+EXPECTED_CSV_SHA256 = "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece"
 EXPECTED_ROW_COUNT = 64_000
 MENS_EMAIL_LABEL = "Mens E-Mail"
 WOMENS_EMAIL_LABEL = "Womens E-Mail"
@@ -35,6 +38,11 @@ def load_hillstrom(csv_path: Path = DEFAULT_CSV_PATH) -> pd.DataFrame:
     if not csv_path.is_file():
         csv_path.parent.mkdir(parents=True, exist_ok=True)
         urllib.request.urlretrieve(HILLSTROM_CSV_URL, csv_path)
+
+    actual_sha256 = hashlib.sha256(csv_path.read_bytes()).hexdigest()
+    if actual_sha256 != EXPECTED_CSV_SHA256:
+        raise ValueError(f"{csv_path} has SHA-256 {actual_sha256}, expected {EXPECTED_CSV_SHA256}: "
+                         "the data differs from the file our results were computed from")
 
     customers = pd.read_csv(csv_path)
     if len(customers) != EXPECTED_ROW_COUNT:
