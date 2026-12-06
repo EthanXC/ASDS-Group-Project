@@ -6,7 +6,7 @@ out of sample compared with sending everyone the single best email?
 
 ## How to run
 
-From the repository root (Python 3 with numpy, pandas, scikit-learn, scipy, matplotlib):
+From the repository root, after `pip install -r requirements.txt`:
 
 ```
 python random_forest/run_random_forest_analysis.py   # ~4 min; writes random_forest/outputs/
@@ -14,7 +14,8 @@ python -m unittest discover -s random_forest -v      # sanity checks, ~3 s
 ```
 
 The CSV downloads to `data/hillstrom_2008.csv` on first run (same mirror as the course
-starter notebook). Every random step is seeded, so results reproduce exactly.
+starter notebook) and is checked against the SHA-256 of the file our results came from. Every
+random step is seeded, so results reproduce exactly.
 
 ## Files
 
